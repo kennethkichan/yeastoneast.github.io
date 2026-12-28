@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yeast on East — small apps for iPhone and Apple Watch</title>
+<title>Yeast on East: small apps for iPhone and Apple Watch</title>
 <meta name="description" content="The home of Yeast on East, Spinner and Known Issues: a bake timer, a wrist toy, and a game that's broken on purpose.">
 <meta property="og:title" content="Yeast on East: small apps">
 <meta property="og:description" content="A bake timer, a wrist toy, and a game that's broken on purpose.">
@@ -13,40 +13,46 @@
 <link rel="stylesheet" href="yoe.css">
 <script src="yoe.js"></script>
 <style>
-  .wrap { max-width: 64rem; }
-  .hero h1 { max-width: 17ch; font-size: clamp(2.4rem, 7vw, 4.5rem); }
+  .wrap { max-width: 84rem; padding: 1.75rem clamp(1.25rem, 4vw, 3.5rem) 3rem; }
 
-  .app {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    border: 2px solid var(--rule);
-    margin-top: 2rem;
-    background: var(--paper-raised);
-  }
-  .art { display: flex; justify-content: center; height: 22rem; overflow: hidden; border-bottom: 2px solid var(--rule); }
+  /* The name runs the full width of the page: it is about 3.97em wide, so 24.8cqw fills the row. */
+  .hero { container-type: inline-size; }
+  .hero h1 { font-size: 24.8cqw; line-height: 0.86; letter-spacing: -0.03em; margin: 0; white-space: nowrap; }
+  .hero .lede { font-size: clamp(1.15rem, 2.2vw, 1.6rem); line-height: 1.35; margin: 1.5rem 0 0; }
+
+  .apps { display: grid; gap: 1.5rem; margin-top: 2rem; }
+  .app { display: grid; grid-template-rows: auto 1fr; border: 2px solid var(--rule); background: var(--paper-raised); }
+  .art { display: flex; justify-content: center; height: 21rem; overflow: hidden; border-bottom: 2px solid var(--rule); }
   .art img { display: block; }
   /* Each panel uses its app's own ground, so the screenshot has no visible edge. */
   .art-bread { background: #FFF8F1; }
-  .art-bread img { width: 21rem; height: auto; align-self: flex-start; margin-top: -7.4rem; }
+  .art-bread img { width: 20rem; height: auto; align-self: flex-start; margin-top: -7rem; }
   .art-spinner, .art-issues { background: #000; }
   .art-spinner img { height: 100%; width: auto; }
-  .art-issues img { width: 17rem; height: auto; align-self: flex-start; margin-top: -5.5rem; }
+  .art-issues img { width: 16rem; height: auto; align-self: flex-start; margin-top: -5.2rem; }
 
-  .about { padding: 1.5rem 1.25rem; display: flex; flex-direction: column; justify-content: center; }
+  .about { padding: 1.5rem; display: flex; flex-direction: column; }
   .name { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 1rem; font-size: 2rem; }
   .name img { width: 3rem; height: 3rem; border-radius: 22%; border: 1px solid var(--hairline); }
-  .about .card-label { margin-bottom: 1rem; }
-  .about p { max-width: 38ch; }
-  .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+  .about .card-label { margin-bottom: 0.85rem; }
+  .about p { max-width: 42ch; margin-bottom: 0.75rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: auto 0 0; padding: 0; list-style: none; }
   .links li { margin: 0; }
   .links a { display: inline-block; padding: 0.7rem 0; }
+
+  footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; }
+  footer .foot { margin: 0; padding: 0; border: 0; }
+  footer .shade { margin: 0; }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--signal-deep); outline-offset: 3px; }
 
-  @media (min-width: 46rem) {
-    .app { grid-template-columns: 1fr 1fr; }
-    .art { height: 27rem; border-bottom: 0; border-right: 2px solid var(--rule); }
-    .app:nth-of-type(even) .art { order: 2; border-right: 0; border-left: 2px solid var(--rule); }
-    .about { padding: 2.5rem; }
+  /* Tablet: picture beside text. Desktop: every app side by side. */
+  @media (min-width: 44rem) and (max-width: 63.99rem) {
+    .app { grid-template: auto / 1fr 1fr; }
+    .art { border-bottom: 0; border-right: 2px solid var(--rule); }
+    .about { padding: 2rem; }
+  }
+  @media (min-width: 64rem) {
+    .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>
 </head>
@@ -54,15 +60,15 @@
 <div class="wrap">
 
   <header class="hero">
-    <p class="kicker">Yeast on East · Apps</p>
-    <h1>A bake timer, a wrist toy, and a game that's broken on purpose.</h1>
+    <h1>Yeast on East</h1>
+    <p class="lede">Small apps for the kitchen, the wrist and a spare five minutes.</p>
   </header>
 
-  <main>
+  <main class="apps">
     <section class="app" aria-labelledby="bread">
       <div class="art art-bread"><img src="apps/yeast-on-east.jpg" width="416" height="900" alt="A running bake, with a countdown for the current step and the time the loaf comes out of the oven."></div>
       <div class="about">
-        <h2 class="name" id="bread" style="margin-top:0"><img src="apps/yeast-on-east-icon.png" alt="" width="180" height="180">Yeast on East</h2>
+        <h2 class="name" id="bread"><img src="apps/yeast-on-east-icon.png" alt="" width="180" height="180">Yeast on East</h2>
         <span class="card-label">iPhone · Out now</span>
         <p>Tell it when you start baking. It plans every fold, rest and proof around that time, and adjusts for how warm your kitchen is.</p>
         <ul class="links">
@@ -76,7 +82,7 @@
     <section class="app" aria-labelledby="spinner">
       <div class="art art-spinner"><img src="apps/spinner.jpg" width="422" height="514" loading="lazy" alt="A pastel paper pinwheel on an Apple Watch screen."></div>
       <div class="about">
-        <h2 class="name" id="spinner" style="margin-top:0"><img src="apps/spinner-icon.png" alt="" width="180" height="180">Spinner</h2>
+        <h2 class="name" id="spinner"><img src="apps/spinner-icon.png" alt="" width="180" height="180">Spinner</h2>
         <span class="card-label">Apple Watch · Out now</span>
         <p>A calm toy to share with the baby or toddler you're carrying. Spin the pinwheel, pop a balloon, bang a drum. Each session ends by itself after a few minutes.</p>
         <ul class="links">
@@ -89,7 +95,7 @@
     <section class="app" aria-labelledby="issues">
       <div class="art art-issues"><img src="apps/known-issues.jpg" width="506" height="1100" loading="lazy" alt="A calculator that says 2 + 2 is 5."></div>
       <div class="about">
-        <h2 class="name" id="issues" style="margin-top:0"><img src="apps/known-issues-icon.png" alt="" width="180" height="180">Known Issues</h2>
+        <h2 class="name" id="issues"><img src="apps/known-issues-icon.png" alt="" width="180" height="180">Known Issues</h2>
         <span class="card-label">iPhone · Coming soon</span>
         <p>Thirty app screens that don't work. Fixing each one is the puzzle, and tapping harder won't help.</p>
         <ul class="links">
